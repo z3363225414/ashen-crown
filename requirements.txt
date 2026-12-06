@@ -1,0 +1,5 @@
+qwen-tts
+huggingface_hub
+soundfile
+numpy
+scipy
