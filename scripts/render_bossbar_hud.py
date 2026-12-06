@@ -167,7 +167,8 @@ def render_hud_video(out_mov):
             fb = min(255, int(fb + 130 * hit_flash))
             draw.rounded_rectangle((bx + 2, by + 2, bx + cur_w - 2, by + bar_h - 2), radius=3, fill=col(fr, fg, fb, 255))
             # Subtle top specular highlight strip
-            draw.rectangle((bx + 4, by + 3, bx + cur_w - 4, by + 6), fill=col(255, 238, 210, 85))
+            if cur_w > 10:
+                draw.rectangle((bx + 4, by + 3, bx + cur_w - 4, by + 6), fill=col(255, 238, 210, 85))
 
         # 50% Phase 2 notch tick mark + 10-segment notches (faithful to EP09 bossbar!)
         for k in range(1, 10):

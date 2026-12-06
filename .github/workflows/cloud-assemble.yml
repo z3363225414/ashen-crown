@@ -1,0 +1,87 @@
+name: Cloud Assemble From Existing Shards
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Run ID containing the 30 rendered shard artifacts"
+        required: true
+        default: "47668852733"
+      release_tag:
+        description: "GitHub Release tag"
+        required: false
+        default: "ashen-crown-v1"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  assemble:
+    name: Assemble Boss Battle Master, HUD & Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg, Noto CJK & Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+          pip install -q pillow
+
+      - name: Download all 30 shard artifacts from source run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p /tmp/dl /tmp/shards
+          gh run download "${{ inputs.source_run_id }}" --dir /tmp/dl
+          find /tmp/dl -type f \( -name "shard_*.mp4" -o -name "cover_*.png" \) -exec cp -f {} /tmp/shards/ \;
+          ls -lh /tmp/shards | head -n 40
+
+      - name: Render Cinema Boss HP Bar overlay, concat 30 shards via MPEG-TS & master
+        run: |
+          mkdir -p /tmp/ts /tmp/release
+          > /tmp/ts_list.txt
+          for i in $(seq -w 0 29); do
+            IN="/tmp/shards/shard_${i}.mp4"
+            test -f "$IN"
+            ffmpeg -y -i "$IN" -map 0:v -c:v copy -bsf:v h264_mp4toannexb -f mpegts "/tmp/ts/shard_${i}.ts"
+            echo "file '/tmp/ts/shard_${i}.ts'" >> /tmp/ts_list.txt
+          done
+
+          python3 scripts/render_bossbar_hud.py /tmp/bossbar_hud.mov
+
+          ffmpeg -y -f concat -safe 0 -i /tmp/ts_list.txt -i audio/mix.m4a \
+            -map 0:v -map 1:a -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p \
+            -r 24 -video_track_timescale 12288 -c:a copy -shortest -movflags +faststart \
+            /tmp/release/ashen-crown-1080p24-clean.mp4
+
+          ffmpeg -y -f concat -safe 0 -i /tmp/ts_list.txt -i /tmp/bossbar_hud.mov -i audio/mix.m4a \
+            -filter_complex "[0:v][1:v]overlay=0:0:shortest=1,ass=audio/subtitles.ass[vout]" \
+            -map "[vout]" -map 2:a -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p \
+            -r 24 -video_track_timescale 12288 -c:a copy -shortest -movflags +faststart \
+            /tmp/release/ashen-crown-1080p24-cinema.mp4
+
+          ffprobe -v error -select_streams v:0 -count_frames \
+            -show_entries stream=width,height,r_frame_rate,avg_frame_rate,nb_read_frames,duration \
+            -of default=noprint_wrappers=1 /tmp/release/ashen-crown-1080p24-cinema.mp4
+
+          cp audio/subtitles.srt /tmp/release/ashen-crown.srt
+          for f in cover_finisher.png cover_sigil.png cover_boss.png; do
+            if [ -f "/tmp/shards/$f" ]; then cp "/tmp/shards/$f" "/tmp/release/$f"; fi
+          done
+          ls -lh /tmp/release
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ inputs.release_tag || 'ashen-crown-v1' }}"
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          gh release create "$TAG" /tmp/release/* \
+            --title "EP09 Remake: Ashen Crown Boss Fight ($TAG)" \
+            --notes "75s 1080p 24fps Blender Cycles cinema remake of EP09 Ashen King Boss Fight with 4 heroes (Steve, Alex, Jesse, Petra), Qwen3-TTS acting voices, Phase 2 rotating magic sigil, and cinema Boss HP bar."
