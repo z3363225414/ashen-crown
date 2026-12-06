@@ -5,6 +5,7 @@ renders/
 textures/
 *.blend
 audio/lines/
-audio/qwen_lines/
 audio/*.mp3
 audio/*_raw.wav
+audio/mix.wav
+

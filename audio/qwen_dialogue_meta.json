@@ -1,0 +1,98 @@
+[
+  {
+    "id": "L01_jesse",
+    "char": "jesse",
+    "name": "杰西",
+    "start": 4.2,
+    "pan": -0.22,
+    "text": "好家伙，这体型比传闻里大了整整一倍啊！",
+    "emotion": "刚看到巨型Boss时又惊又带点少年吐槽感，语速轻快连贯，一口气说完。",
+    "duration": 3.5947,
+    "end": 7.7948,
+    "wav": "/tmp/qwen_lines/L01_jesse.wav"
+  },
+  {
+    "id": "L02_alex",
+    "char": "alex",
+    "name": "爱丽克丝",
+    "start": 7.6,
+    "pan": 0.2,
+    "text": "别跟他硬拼，看它胸口的裂纹，那里是弱点！",
+    "emotion": "战场中冷静迅速地提醒队友，语气清晰果断、连贯紧凑。",
+    "duration": 3.1057,
+    "end": 10.7057,
+    "wav": "/tmp/qwen_lines/L02_alex.wav"
+  },
+  {
+    "id": "L03_petra",
+    "char": "petra",
+    "name": "佩特拉",
+    "start": 16.5,
+    "pan": 0.24,
+    "text": "史蒂夫右边空出来了，压上去！",
+    "emotion": "战斗中兴奋果断地给队友报点，声音饱满利落、充满冲劲。",
+    "duration": 2.0978,
+    "end": 18.5978,
+    "wav": "/tmp/qwen_lines/L03_petra.wav"
+  },
+  {
+    "id": "L04_alex",
+    "char": "alex",
+    "name": "爱丽克丝",
+    "start": 27.2,
+    "pan": -0.18,
+    "text": "脚下亮阵了，只有一秒时间，快往石柱后面撤！",
+    "emotion": "察觉地面法阵爆发前的急迫警告，语速稍快但清晰自然，一气呵成。",
+    "duration": 3.5069,
+    "end": 30.7069,
+    "wav": "/tmp/qwen_lines/L04_alex.wav"
+  },
+  {
+    "id": "L05_jesse",
+    "char": "jesse",
+    "name": "杰西",
+    "start": 32.0,
+    "pan": -0.25,
+    "text": "我来引开它视线，你们趁机绕到背后！",
+    "emotion": "临危不乱主动掩护队友，声音爽朗急促、真挚自然。",
+    "duration": 2.4911,
+    "end": 34.4911,
+    "wav": "/tmp/qwen_lines/L05_jesse.wav"
+  },
+  {
+    "id": "L06_steve",
+    "char": "steve",
+    "name": "史蒂夫",
+    "start": 50.8,
+    "pan": 0.0,
+    "text": "就是现在，佩特拉，一起终结它！",
+    "emotion": "抓住绝杀时机发起合击，沉稳有力、热血昂扬但不嘶吼，流畅干脆。",
+    "duration": 3.4144,
+    "end": 54.2144,
+    "wav": "/tmp/qwen_lines/L06_steve.wav"
+  },
+  {
+    "id": "L07_jesse",
+    "char": "jesse",
+    "name": "杰西",
+    "start": 66.2,
+    "pan": -0.18,
+    "text": "总算拿下了，下次可别再接这么吓人的委托了。",
+    "emotion": "大战结束后长舒一口气，轻松幽默带笑意，像和好朋友闲聊。",
+    "duration": 3.2191,
+    "end": 69.4191,
+    "wav": "/tmp/qwen_lines/L07_jesse.wav"
+  },
+  {
+    "id": "L08_steve",
+    "char": "steve",
+    "name": "史蒂夫",
+    "start": 70.6,
+    "pan": 0.05,
+    "text": "走吧，回村子交任务。",
+    "emotion": "战后放松而温和的笑意，自然随意，轻快收尾。",
+    "duration": 1.9826,
+    "end": 72.5826,
+    "wav": "/tmp/qwen_lines/L08_steve.wav"
+  }
+]

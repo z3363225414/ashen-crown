@@ -1,0 +1,54 @@
+name: Cloud Fix L01 Jesse (Voice Clone)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fix_l01:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Free disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install deps
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg sox
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchaudio
+          pip install -q -r requirements.txt
+
+      - name: Cache Base model
+        uses: actions/cache@v4
+        with:
+          path: models/Qwen3-TTS-12Hz-1.7B-Base
+          key: qwen3-tts-base-1.7b-v1
+
+      - name: Download Base model if missing
+        run: |
+          python3 - <<'PY'
+          import os
+          from huggingface_hub import snapshot_download
+          dst = "models/Qwen3-TTS-12Hz-1.7B-Base"
+          if not os.path.exists(os.path.join(dst, "config.json")):
+              snapshot_download("Qwen/Qwen3-TTS-12Hz-1.7B-Base", local_dir=dst)
+          PY
+
+      - name: Clone L01_jesse from approved L05_jesse and push back
+        run: |
+          export TTS_THREADS=4
+          python3 scripts/fix_l01_jesse.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/qwen_lines/L01_jesse.wav
+          git commit -m "chore(audio): regenerate L01_jesse with natural voice clone" || true
+          git push origin HEAD:main
