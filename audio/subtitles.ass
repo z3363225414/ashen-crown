@@ -1,0 +1,21 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cinema,Noto Sans CJK SC,44,&H00F8FAFC&,&H000000FF&,&H0012141C&,&H80000000&,1,0,0,0,100,100,1.2,0,1,2.6,1.8,2,80,80,54,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:04.20,0:00:06.61,Cinema,,0,0,0,,{\fad(100,160)\c&H00B5E8FF&}杰西：{\c&H00F8FAFC&}这体型，比传闻里大了整整一倍！
+Dialogue: 0,0:00:07.60,0:00:10.91,Cinema,,0,0,0,,{\fad(100,160)\c&H0098F5A8&}爱丽克丝：{\c&H00F8FAFC&}别跟他硬拼，看它胸口的裂纹，那里是弱点！
+Dialogue: 0,0:00:16.50,0:00:18.80,Cinema,,0,0,0,,{\fad(100,160)\c&H0090A8FF&}佩特拉：{\c&H00F8FAFC&}史蒂夫右边空出来了，压上去！
+Dialogue: 0,0:00:27.20,0:00:30.91,Cinema,,0,0,0,,{\fad(100,160)\c&H0098F5A8&}爱丽克丝：{\c&H00F8FAFC&}脚下亮阵了，只有一秒时间，快往石柱后面撤！
+Dialogue: 0,0:00:32.00,0:00:34.69,Cinema,,0,0,0,,{\fad(100,160)\c&H00B5E8FF&}杰西：{\c&H00F8FAFC&}我来引开它视线，你们趁机绕到背后！
+Dialogue: 0,0:00:50.80,0:00:54.41,Cinema,,0,0,0,,{\fad(100,160)\c&H00FFE690&}史蒂夫：{\c&H00F8FAFC&}就是现在，佩特拉，一起终结它！
+Dialogue: 0,0:01:06.20,0:01:09.62,Cinema,,0,0,0,,{\fad(100,160)\c&H00B5E8FF&}杰西：{\c&H00F8FAFC&}总算拿下了，下次可别再接这么吓人的委托了。
+Dialogue: 0,0:01:10.60,0:01:12.78,Cinema,,0,0,0,,{\fad(100,160)\c&H00FFE690&}史蒂夫：{\c&H00F8FAFC&}走吧，回村子交任务。
