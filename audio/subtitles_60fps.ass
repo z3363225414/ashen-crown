@@ -1,0 +1,15 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cinema,Noto Sans CJK SC,44,&H00F8FAFC&,&H000000FF&,&H0012141C&,&H80000000&,1,0,0,0,100,100,1.2,0,1,2.6,1.8,2,80,80,54,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.50,0:00:07.09,Cinema,,0,0,0,,{\fad(90,140)\c&H00FFE690&}史蒂夫：{\c&H00F8FAFC&}就是现在，佩特拉，一起终结它！
+Dialogue: 0,0:00:11.45,0:00:14.85,Cinema,,0,0,0,,{\fad(90,140)\c&H00B5E8FF&}杰西：{\c&H00F8FAFC&}总算拿下了，下次可别再接这么吓人的委托了。
